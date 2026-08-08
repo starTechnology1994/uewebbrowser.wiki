@@ -1,4 +1,4 @@
-﻿# 01 快速开始
+# 01 快速开始
 
 > 目标：**10 分钟内跑通完整链路** —— 安装插件、加载网页、JS → UE 发消息、UE → JS 回消息。
 
@@ -17,6 +17,19 @@
 | 产品版本             | 插件版本号                         | WebNativeBrowser v1.0.0 |
 
 > ⚠️ 不要把为另一个 UE 小版本构建的二进制包直接复制到当前项目，会导致模块无法加载。
+
+### 下载地址
+
+请根据你的 Unreal Engine 版本选择对应插件包下载：
+
+- [UE 5.1 插件包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v1.0.0/WebNativeBrowser-UE5.1.zip)
+- [UE 5.2 插件包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v1.0.0/WebNativeBrowser-UE5.2.zip)
+- [UE 5.3 插件包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v1.0.0/WebNativeBrowser-UE5.3.zip)
+- [UE 5.4 插件包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v1.0.0/WebNativeBrowser-UE5.4.zip)
+- [UE 5.5 插件包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v1.0.0/WebNativeBrowser-UE5.5.zip)
+- [UE 5.6 插件包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v1.0.0/WebNativeBrowser-UE5.6.zip)
+- [UE 5.7 插件包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v1.0.0/WebNativeBrowser-UE5.7.zip)
+- [UE 5.8 插件包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v1.0.0/WebNativeBrowser-UE5.8.zip)
 
 ### 1.2 安装到项目
 
