@@ -1,4 +1,4 @@
-﻿# WebNative Browser
+# WebNative Browser
 
 > 在 Unreal Engine 5 中嵌入原生级 Chromium 浏览器，把 Vue、React 与现代 Web 应用带入三维场景。
 >
@@ -116,6 +116,7 @@ WebNativeBrowser 是面向 Unreal Engine 5.1–5.8 的高性能企业级跨平�
 - **源码 / Issue / Release**：[https://github.com/starTechnology1994/uewebbrowser](https://github.com/starTechnology1994/uewebbrowser)
 - **文档与 Wiki**：[https://github.com/starTechnology1994/uewebbrowser/wiki](https://github.com/starTechnology1994/uewebbrowser/wiki)
 - **问题反馈**：[https://github.com/starTechnology1994/uewebbrowser/issues](https://github.com/starTechnology1994/uewebbrowser/issues)
+- **Bilibili 视频教程**：[https://space.bilibili.com/3546688536971381](https://space.bilibili.com/3546688536971381)
 - **商务合作 / 授权咨询**：[startechnology1994@163.com](mailto:startechnology1994@163.com)
 
 ### 提交问题前请准备
