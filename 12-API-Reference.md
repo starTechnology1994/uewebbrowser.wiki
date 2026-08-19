@@ -1,4 +1,4 @@
-﻿# 12 API 参考
+# 12 API 参考
 
 > 面向开发者的完整 API 参考：UMG Widget 蓝图 API、`window.WebNative` JS 桥接 API、C++ 高级接口。配置类说明与推荐组合见 [03-WebNativeWidget 参数配置](https://github.com/starTechnology1994/uewebbrowser/wiki/03-Widget-Configuration) 与 [06-CEF 参数配置](https://github.com/starTechnology1994/uewebbrowser/wiki/06-CEF-Configuration)。
 
@@ -33,6 +33,8 @@ WebNativeBrowser 提供三个层次的 API：
 | Input     | `bEnableMouseTransparency`        | bool      | `true`        | 启用鼠标穿透（按页面 alpha 命中测试）            |
 | Input     | `MouseTransparencyAlphaThreshold` | int32     | `0`           | 透明像素判定阈值（0~255）                        |
 | Input     | `MouseTransparencyMaskBlockSize`  | int32     | `1`           | alpha 命中测试像素块大小（1~16）                 |
+| Input     | `bUse3DWidgetComponentMode`       | bool      | `false`       | 3D Widget 组件模式（世界空间 `UWidgetComponent`） |
+| Input     | `bEnableTransparentScenePrimitiveEvents` | bool | `false`      | 透明场景 Primitive 事件桥接（依赖 `bEnableMouseTransparency`） |
 | Input     | `bForwardUEKeyEvents`             | bool      | `false`       | 焦点在 UE 时仍把键盘事件转发给 CEF               |
 | Message   | `MessageDispatchBudgetPerFrame`   | int32     | `5000`        | 每帧 JS → UE 消息派发预算（条数，1~100000）      |
 
@@ -67,6 +69,8 @@ WebNativeBrowser 提供三个层次的 API：
 | `SetViewResolution`         | `void SetViewResolution(FIntPoint NewSize)`                            | 设置固定分辨率模式下的视图尺寸（需 `bAutoResizeToWidget=false`）     |
 | `SetAutoResizeToWidget`     | `void SetAutoResizeToWidget(bool bEnabled)`                            | 动态开关自动缩放                                                     |
 | `SetForwardUEKeyEvents`     | `void SetForwardUEKeyEvents(bool bEnabled)`                            | 动态开关键盘事件转发                                                 |
+| `SetUse3DWidgetComponentMode` | `void SetUse3DWidgetComponentMode(bool bEnabled)`                     | 动态切换 3D Widget 组件模式（世界空间 `UWidgetComponent` 场景）     |
+| `SetTransparentScenePrimitiveEventsEnabled` | `void SetTransparentScenePrimitiveEventsEnabled(bool bEnabled)` | 动态开关透明场景 Primitive 事件桥接                              |
 | `GetRawPlatformCursorPos`   | `bool GetRawPlatformCursorPos(FVector2D& OutScreenPos) const`          | 从平台层直接获取光标屏幕坐标（绕过 Slate/CEF 管道，零延迟）          |
 | `DeprojectCursorToWorld`    | `bool DeprojectCursorToWorld(FVector2D ScreenPos, FVector& OutWorldPos, FVector& OutWorldDir) const` | 屏幕坐标反投影为世界空间射线，自动适配 PIE/窗口/全屏 |
 | `GetViewSize`               | `FIntPoint GetViewSize() const`                                        | 返回当前视图尺寸（BlueprintPure）                                   |
@@ -188,6 +192,8 @@ TSharedRef<SWidget> SlateWidget = View->GetSlateWidget(); // 加入你的 Slate 
 | `SetAutoResizeToWidget(bool)`                     | 自动缩放开关                             |
 | `SetMessageDispatchBudgetPerFrame(int32)`         | 每帧消息派发预算                         |
 | `SetForwardUEKeyEvents(bool)`                     | 键盘事件转发开关                         |
+| `SetUse3DWidgetComponentMode(bool)`               | 3D Widget 组件模式开关                   |
+| `SetTransparentScenePrimitiveEvents(bool, APlayerController*)` | 透明场景 Primitive 事件桥接开关 |
 | `SetOnMessage / SetOnLoadStateChanged / SetOnUrlChanged / SetOnBeforePopup / SetOnLoadEnd` | 绑定各类委托 |
 
 ### 6.4 委托签名

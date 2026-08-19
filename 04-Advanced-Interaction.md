@@ -1,4 +1,4 @@
-﻿# 04 高级交互
+# 04 高级交互
 
 > 本章介绍 WebNativeBrowser 的高级交互能力：**从 Web 拖拽/点击放置到 UE 场景**，以及鼠标穿透、DevTools 调试等进阶用法。
 
@@ -114,11 +114,57 @@ WebNative.send("DragModel", {
 - `MouseTransparencyAlphaThreshold`：低于该 alpha 值的像素视为透明，鼠标点击穿透到 UE。
 - 典型场景：半透明 HUD 面板，面板空白处点击可直接操作场景中的对象。
 
+### 7.1 透明场景 Primitive 事件桥接
+
+默认的鼠标穿透只是把点击"穿过去"，场景对象本身不会收到悬停/点击事件。如果需要让场景里的 Actor（道具、设备、建筑等）在网页透明区域下也能正常响应鼠标，开启：
+
+- `bEnableTransparentScenePrimitiveEvents = true`（依赖 `bEnableMouseTransparency`）
+
+开启后，插件会在确认透明的像素下，把场景 Primitive 的以下事件派发给对应 Actor：
+
+| 事件                        | 触发时机                 |
+| --------------------------- | ------------------------ |
+| `Begin Cursor Over` / `End Cursor Over` | 鼠标进入 / 离开场景 Primitive |
+| `Clicked`                   | 点击场景 Primitive       |
+| `Released`                  | 释放鼠标按键             |
+
+运行期可调用 `SetTransparentScenePrimitiveEventsEnabled(bool)` 动态开关。
+
+> 注意：该桥接只派发给 UE 场景中的 Primitive，**不会**穿透到浏览器下方的 UMG 控件；也不适用于世界空间 `UWidgetComponent`（此时请用 `bUse3DWidgetComponentMode`，见 [03-WebNativeWidget 参数配置](https://github.com/starTechnology1994/uewebbrowser/wiki/03-Widget-Configuration) 第 4 节）。
+
 参数完整说明见 [03-WebNativeWidget 参数配置](https://github.com/starTechnology1994/uewebbrowser/wiki/03-Widget-Configuration) 第 4 节。
 
 ---
 
-## 8. 参考资源
+## 8. DevTools 开发者控制台
+
+调试网页时，随时可以打开 Chromium DevTools 查看 Console、Network、Elements 等面板。
+
+### 8.1 快捷键
+
+| 快捷键      | 作用                                        |
+| ----------- | ------------------------------------------- |
+| `Ctrl+F12`  | 切换 DevTools（等价于 `ToggleDevTools()`）  |
+
+### 8.2 蓝图接口
+
+| 函数              | 说明                   |
+| ----------------- | ---------------------- |
+| `ShowDevTools()`  | 打开 DevTools          |
+| `CloseDevTools()` | 关闭 DevTools 窗口     |
+| `ToggleDevTools()`| 切换 DevTools 显示状态 |
+
+<div align="center">
+  <img src="images/debug.png" alt="DevTools 开发者控制台" width="80%">
+  <br>
+  <em>图 4-3 DevTools 开发者控制台</em>
+</div>
+
+> DevTools 通过 CEF 远程调试端口在系统默认浏览器中打开。远程调试端口范围由 [06-CEF 参数配置](https://github.com/starTechnology1994/uewebbrowser/wiki/06-CEF-Configuration) 的 `debugging_port_min/max` 控制（默认 9223–9262，`0` 表示禁用）；相关排错见 [11-疑难解答](https://github.com/starTechnology1994/uewebbrowser/wiki/11-FAQ) 第 1 节。
+
+---
+
+## 9. 参考资源
 
 | 资源                                                                                                              | 用途                                                                                                         |
 | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
