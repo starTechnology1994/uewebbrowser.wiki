@@ -1,6 +1,6 @@
 # 13 授权说明
 
-> 本章介绍 WebNativeBrowser 的授权方案、授权流程、授权文件放置位置与常见问题。购买与商务咨询：**startechnology1994@163.com**
+> 本章介绍 WebNativeBrowser 的授权方案、授权流程、授权文件放置位置与常见问题。购买与商务咨询：**startechnology1994@163.com**，企业微信：<https://work.weixin.qq.com/ca/cawcdef9a4d05fef8c>
 
 ---
 
@@ -55,31 +55,29 @@ WebNativeBrowser 是一款企业级闭源商业插件。它不是一个简单的
 | 步骤 | 操作                                                                                                     |
 | ---- | -------------------------------------------------------------------------------------------------------- |
 | 1    | 启动编辑器运行一次，插件自动在 `Saved/licenses/` 生成 `计算机名_用户名_machine_id.dat` 机器码文件 |
-| 2    | 将该机器码文件发送给授权方（**startechnology1994@163.com**），获取 `.license` 授权文件                |
-| 3    | 将 `.license` 文件放入插件目录的 `Content/webnative/licenses/`，重启编辑器后授权生效                   |
+| 2    | 将该机器码文件发送给授权方（**startechnology1994@163.com**），获取授权包（ZIP）                |
+| 3    | 解压授权包，将其中 `licenses` 文件夹复制到项目 `<项目>/Saved/` 下，重启编辑器后授权生效                   |
 
 ---
 
 ## 5. 授权文件放置位置
 
-**`.license` 的放置位置与插件安装位置对应**，插件会自动查找，以下两种位置均支持：
+授权以**授权包（ZIP）**方式交付，ZIP 内为一个 `licenses` 文件夹（含授权文件与机器绑定标记），**将 `licenses` 文件夹整体复制到 `<项目>/Saved/` 下**即可使用（即 `Saved/licenses/`）：
 
-| 安装方式                 | 路径                                                                  |
-| ------------------------ | --------------------------------------------------------------------- |
-| 项目级安装               | `<项目>/Plugins/WebNativeBrowser/Content/webnative/licenses/`         |
-| 引擎级安装（Fab 默认） | `<UE 引擎目录>/Engine/Plugins/Marketplace/WebNativeBrowser/Content/webnative/licenses/` |
-
-> 插件通过 `IPluginManager` 定位自身 Content 目录，无论安装在项目还是引擎目录都能找到授权文件，无需修改任何配置。
+| 场景                 | 操作                                                          |
+| -------------------- | ------------------------------------------------------------- |
+| 编辑器打包           | 复制 `licenses` 到项目 `<项目>/Saved/` 下，重启编辑器授权生效 |
+| 打包程序续期         | 复制 `licenses` 到打包程序 `<程序>/Saved/` 下，重启程序生效   |
 
 **查找优先级：**
 
 1. `<项目>/Saved/licenses/` —— 最高优先级，用于**按机器授权与续期**（机器码文件也生成在这里）；
-2. 插件 `Content/webnative/licenses/` —— 用于**打包部署授权**。
+2. 插件 `Content/webnative/` —— 打包时由编辑器自动从 `Saved/licenses/` 同步，用于**打包部署授权**。
 
 **打包场景：**
 
-- 打包时 `.license` 会作为物理文件（NonUFS）随插件复制到目标位置的 `Content/webnative/licenses/`（不进 .pak），客户可随时替换该文件以更换或续期授权；
-- 打包后的程序续期，只需将新的 `.license` 放入 `<项目>/Saved/licenses/` 即可，**无需重新打包**。
+- 编辑器授权有效时，会把 `Saved/licenses/` 中的授权与标记同步到插件目录并随打包分发，客户可随时替换以更换或续期授权；
+- 打包后的程序续期，只需将新的 `licenses` 文件夹复制到 `<程序>/Saved/` 下即可，**无需重新打包**。
 
 ---
 

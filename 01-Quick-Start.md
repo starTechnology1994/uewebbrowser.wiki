@@ -31,6 +31,13 @@
 - [UE 5.7 插件包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v1.0.0/WebNativeBrowser-UE5.7.zip)
 - [UE 5.8 插件包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v1.0.0/WebNativeBrowser-UE5.8.zip)
 
+### 演示案例包（可选）
+
+> 完整示例工程，包含演示关卡、示例页面与部署脚本，方便快速体验与二次开发。上传 Release 后，下载链接即可生效。
+
+- [Windows 演示案例包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v1.0.0/WebNativeBrowser-WindowsDemo.zip)
+- [Linux 演示案例包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v1.0.0/WebNativeBrowser-LinuxDemo.zip)
+
 ### 1.2 安装到项目
 
 推荐**项目级安装**，目录结构如下：

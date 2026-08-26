@@ -49,16 +49,16 @@
 
 ## 4. 输入参数（WebNative | Input）
 
-| 参数                                | 类型  | 默认值    | 说明                                                                                      |
-| ----------------------------------- | ----- | --------- | ----------------------------------------------------------------------------------------- |
-| `bAcceptsInput`                   | bool  | `true`  | 是否接收键盘焦点                                                                          |
-| `bAutoFocusOnMouseDown`           | bool  | `true`  | 鼠标点击时自动聚焦网页                                                                    |
-| `bEnableMouseTransparency`        | bool  | `true`  | 启用鼠标穿透（按页面 alpha 命中测试）                                                     |
-| `MouseTransparencyAlphaThreshold` | int32 | `0`     | 透明像素判定阈值（0~255），像素 alpha 低于该值视为透明，鼠标点击穿透到 UE                 |
-| `MouseTransparencyMaskBlockSize`  | int32 | `1`     | alpha 命中测试的像素块大小（1~8）                                                         |
-| `bUse3DWidgetComponentMode`       | bool  | `false` | 3D Widget 组件模式：浏览器由世界空间 `UWidgetComponent` 承载时启用，指针路由交给 UE 3D 命中测试 |
-| `bEnableTransparentScenePrimitiveEvents` | bool | `false` | 透明场景 Primitive 事件桥接：在确认透明像素下，把场景 Primitive 的悬停/点击/释放事件派发给场景对象（默认关闭，见 [04-高级交互](https://github.com/starTechnology1994/uewebbrowser/wiki/04-Advanced-Interaction)） |
-| `bForwardUEKeyEvents`             | bool  | `false` | 开启后，即使焦点在 UE 场景中，键盘事件也会转发给 CEF（用于撤销/重做等需要双重处理的场景） |
+| 参数                                       | 类型  | 默认值  | 说明                                                                                     |
+| ------------------------------------------ | ----- | ------- | ---------------------------------------------------------------------------------------- |
+| `bAcceptsInput` | bool | `true` | 是否接收键盘焦点 |
+| `bAutoFocusOnMouseDown` | bool | `true` | 鼠标点击时自动聚焦网页 |
+| `bEnableMouseTransparency` | bool | `true` | 启用鼠标穿透（按页面 alpha 命中测试） |
+| `MouseTransparencyAlphaThreshold` | int32 | `0` | 透明像素判定阈值（0~255），像素 alpha 低于该值视为透明，鼠标点击穿透到 UE |
+| `MouseTransparencyMaskBlockSize` | int32 | `1` | alpha 命中测试的像素块大小（1~16） |
+| `bUse3DWidgetComponentMode` | bool | `false` | 【只读】3D Widget 组件模式：浏览器由世界空间 `UWidgetComponent` 承载时启用，指针路由交给 UE 3D 命中测试 |
+| `bEnableTransparentScenePrimitiveEvents` | bool | `false` | 【只读，依赖 `bEnableMouseTransparency`】透明场景 Primitive 事件桥接：在确认透明像素下，把场景 Primitive 的悬停/点击/释放事件派发给场景对象（默认关闭，见 [04-高级交互](https://github.com/starTechnology1994/uewebbrowser/wiki/04-Advanced-Interaction)） |
+| `bForwardUEKeyEvents` | bool | `false` | 开启后，即使焦点在 UE 场景中，键盘事件也会转发给 CEF（撤销重做等场景） |
 
 **说明：**
 
@@ -66,6 +66,7 @@
 - **3D Widget 组件模式**：当浏览器放在世界空间 `UWidgetComponent` 上时，开启 `bUse3DWidgetComponentMode`。此模式下 UE 的 3D 命中测试接管指针路由，插件不再走 2D 全屏 alpha 穿透路径。
 - **透明场景 Primitive 事件**：默认鼠标穿透只是把点击"穿过去"，场景对象本身不会收到悬停/点击事件。开启 `bEnableTransparentScenePrimitiveEvents`（依赖 `bEnableMouseTransparency`）后，插件会在确认透明的像素下，把场景 Primitive 的 `Begin/End Cursor Over`、`Clicked`、`Released` 事件派发给对应 Actor，实现"网页与场景对象并存可交互"。注意它不会穿透到浏览器下方的 UMG 控件。
 - `bForwardUEKeyEvents` 典型场景：网页内文本编辑器与 UE 场景同时需要处理 Ctrl+Z/Ctrl+C 等快捷键。
+- **只读参数说明**：`bUse3DWidgetComponentMode` 与 `bEnableTransparentScenePrimitiveEvents` 为 `BlueprintReadOnly`（其余输入参数均为 `BlueprintReadWrite`），仅可在 Details 面板配置，或运行期通过 `SetUse3DWidgetComponentMode` / `SetTransparentScenePrimitiveEventsEnabled` 切换，无法在蓝图中直接读写。
 
 ---
 
