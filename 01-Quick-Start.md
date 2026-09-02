@@ -38,6 +38,10 @@
 - [Windows 演示案例包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v1.0.0/WebNativeBrowser-WindowsDemo.zip)
 - [Linux 演示案例包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v1.0.0/WebNativeBrowser-LinuxDemo.zip)
 
+### Fab 商城下载（闭源发行版）
+
+> ⚠️ **安装说明（Fab 用户）**：插件从 Fab 下载后会默认安装到引擎目录 `Plugins/Marketplace` 下，**此时无法直接使用**。请将插件剪切到项目 `Plugins/` 目录，重命名为 `WebNativeBrowser`，生成解决方案编译后即可正常使用。
+
 ### 1.2 安装到项目
 
 推荐**项目级安装**，目录结构如下：
