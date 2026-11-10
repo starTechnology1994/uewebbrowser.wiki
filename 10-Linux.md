@@ -44,6 +44,30 @@
 
 ---
 
+## 3. GPU 加速与渲染模式
+
+Linux 下的出帧有三档，插件按能力从高到低自动选择，失败只降不升：
+
+| 档位 | 说明 | 适用 |
+| --- | --- | --- |
+| DMA-BUF | CEF 在 GPU 侧绘制，dma-buf 零拷贝导入成纹理 | Intel / AMD / 砺算等可对外共享的显卡 |
+| GPU-Raster | CEF 仍用 GPU 绘制，每帧整帧读回 CPU 再上传 | NVIDIA 独占 DRM（含无头服务器） |
+| CPU | `--disable-gpu` 纯软件渲染 | `offgpu=true` 或前两档均不可用 |
+
+一般无需配置：插件会检测显卡自动选路。**NVIDIA 无头 / 云渲染节点建议显式指定**：
+
+```ini
+[WebNative]
+gpu_raster=1
+shared_texture=0
+```
+
+> 三档的判定条件、环境变量覆盖（`WNB_GPU_RASTER` / `WNB_SHARED_TEXTURE`）与日志排查（`[WNB] GPU detect`、`[WNB] accel plan`、`[WNB] accel tier`）见 [06-CEF 参数配置](https://github.com/starTechnology1994/uewebbrowser/wiki/06-CEF-Configuration) 的 5.3 小节；降级超时可用 `accel_fallback_after_pageload` / `accel_watchdog_timeout` 调整（5.5 小节）。
+
+> 无头服务器需要 `nvidia_drm.modeset=1`（内核参数），否则 DRM 渲染节点不可用，会直接影响 GPU 加速可用性。
+
+---
+
 ## 下一步
 
 - 平台兼容性与国产化环境：[08-平台兼容性](https://github.com/starTechnology1994/uewebbrowser/wiki/08-Compatibility)

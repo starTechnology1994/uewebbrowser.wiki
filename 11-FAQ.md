@@ -77,6 +77,25 @@ UE → JS 的公开消息体始终是**原始字符串**。只有业务明确知
 
 浏览器运行与"本机弹出交互窗口"是两个问题。无桌面部署应针对输入、窗口和文件流程单独设计。像素流送远端用户的文件上传应在远端浏览器完成。
 
+> 无头 NVIDIA 服务器（云渲染）建议显式配置 `gpu_raster=1` + `shared_texture=0` 走 GPU 光栅，并确认内核参数 `nvidia_drm.modeset=1`，否则容易退到 CPU 软渲染、帧率明显下降。详见 [09-云渲染支持](https://github.com/starTechnology1994/uewebbrowser/wiki/09-Cloud-Rendering) 第 5 节。
+
+### Linux 上性能监视器显示 CPU 档 / 帧率异常低？
+
+先确认三件事：
+
+1. **显卡是否被识别**：日志搜 `[WNB] GPU detect`，看 `vendor` 与 `adapter` 是否符合预期
+2. **最终选到哪一档**：搜 `[WNB] accel plan`，看 `tier=DMA-BUF / GPU-Raster / CPU`
+3. **是否发生了降级**：搜 `[WNB] accel tier` 与 `[WNB] dma-buf empty-frame probe`，降级是**粘性**的，一旦降到 CPU 只能重启进程恢复
+
+常见原因与处理：
+
+| 现象 | 处理 |
+| --- | --- |
+| 日志 `vendor=Unknown` | 显卡名未匹配到已知厂商，可显式写 `gpu_raster=1` + `shared_texture=0` |
+| 无头 N 卡，dma-buf 帧全空 | 正常现象（dma-buf 对第三方上下文不可见），配置 `shared_texture=0` 走 GPU-Raster |
+| 冷启动慢导致刚启动就降级 | 调大 `accel_fallback_after_pageload`（如 5.0） |
+| 想看降级是否由空帧误判触发 | `empty_frame_grace=0` 复现旧规则对照 |
+
 ### 支持多个浏览器和应用多开吗？
 
 支持。一个 UE 应用可创建多个 WebNativeBrowser 控件，同一打包程序也可同时启动多个独立实例。实际并发规模取决于网页、视频、分辨率、CPU、GPU 和内存，发布前应按目标硬件进行容量测试。

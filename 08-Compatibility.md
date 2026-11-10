@@ -48,6 +48,7 @@
 - 使用与 CPU 架构匹配的插件包（x86_64 / ARM64 不通用）。
 - 核对 GLIBC 版本与系统库。
 - 核对 Vulkan、GPU 与驱动。
+- 确认实际生效的加速档位：日志搜 `[WNB] accel plan`（`DMA-BUF` / `GPU-Raster` / `CPU`）。无头 NVIDIA 节点建议显式配置 `gpu_raster=1` + `shared_texture=0`，并确认内核参数 `nvidia_drm.modeset=1`（详见 [10-Linux 中文支持](https://github.com/starTechnology1994/uewebbrowser/wiki/10-Linux) 第 3 节）。
 - 国产环境注意单/多进程模式：部分国产 CPU + GPU 需要单进程模式才能正常加载网络视频（详见 [10-Linux 中文支持](https://github.com/starTechnology1994/uewebbrowser/wiki/10-Linux) 的 `linux_single_process` 配置）。
 - 完整复制插件运行时文件并检查文件权限（包括对应架构的 `WebNativeBrowserHelper` 可执行文件）。
 

@@ -85,6 +85,43 @@ Pixel Streaming 用户点击 `<input type="file">` 时，真正需要选择的�
 
 ---
 
+## 5. Linux 无头云渲染的 GPU 加速
+
+云渲染节点通常是无显示器的 Linux 服务器（多张 NVIDIA 卡、`nvidia_drm.modeset=1`）。这类环境下 CEF 的 dma-buf 共享纹理对第三方上下文不可见，但 **GPU 光栅完全可用**，因此不要直接退回 CPU 软渲染。
+
+推荐配置：
+
+```ini
+[WebNative]
+gpu_raster=1
+shared_texture=0
+show_cef_performance_monitor=true
+```
+
+三档加速路径与选路规则：
+
+| 档位 | 说明 | 典型硬件 |
+| --- | --- | --- |
+| DMA-BUF | CEF 在 GPU 画好后把 dma-buf 交给插件导入成纹理，零拷贝 | Intel / AMD / 砺算等可对外共享的显卡 |
+| GPU-Raster | CEF 仍用 GPU 画，每帧整帧读回 CPU 再上传（`shared_texture=0`） | NVIDIA 独占 DRM 的无头服务器 |
+| CPU | `--disable-gpu` 纯软件渲染 | `offgpu=true` |
+
+> 两个键都不写时按显卡自动选路：NVIDIA 独占 DRM 会跳过 DMA-BUF 直接 GPU-Raster，其余厂商先试 DMA-BUF。无头 N 卡节点建议按上面的写法显式配置，避免依赖探测。
+>
+> 详细参数、环境变量覆盖与日志排查见 [06-CEF 参数配置](https://github.com/starTechnology1994/uewebbrowser/wiki/06-CEF-Configuration) 的 5.3、5.5 小节。
+
+**多卡节点建议同时开启**：
+
+```ini
+[WebNative]
+multi_open=true
+gpu_shared_mutex_per_adapter=false
+```
+
+`gpu_shared_mutex_per_adapter=false` 允许每个实例独立使用 GPU；8 卡节点可同时有多个 GPU 加速实例，具体数量由显存与网页复杂度决定。
+
+---
+
 ## 下一步
 
 - 多开与缓存配置：[06-CEF 参数配置](https://github.com/starTechnology1994/uewebbrowser/wiki/06-CEF-Configuration)

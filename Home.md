@@ -84,8 +84,8 @@ WebNativeBrowser 是面向 Unreal Engine 5.1–5.8 的高性能企业级跨平�
 | ⑥ CEF 配置       | ini 配置项、权限策略、命令行参数      | [06-CEF 参数配置](https://github.com/starTechnology1994/uewebbrowser/wiki/06-CEF-Configuration)                |
 | ⑦ 文件上传下载   | 文件选择、上传、下载事件与提示        | [07-文件上传下载](https://github.com/starTechnology1994/uewebbrowser/wiki/07-File-Workflows)                   |
 | ⑧ 平台兼容性     | 支持范围、发布前测试矩阵              | [08-平台兼容性](https://github.com/starTechnology1994/uewebbrowser/wiki/08-Compatibility)                      |
-| ⑨ 云渲染支持     | 多实例、多开与 Pixel Streaming        | [09-云渲染支持](https://github.com/starTechnology1994/uewebbrowser/wiki/09-Cloud-Rendering)                    |
-| ⑩ Linux 中文支持 | ARM64、中文输入、国产 GPU、单/多进程  | [10-Linux 中文支持](https://github.com/starTechnology1994/uewebbrowser/wiki/10-Linux)                          |
+| ⑨ 云渲染支持     | 多实例、多开、Pixel Streaming、Linux GPU 加速 | [09-云渲染支持](https://github.com/starTechnology1994/uewebbrowser/wiki/09-Cloud-Rendering)                    |
+| ⑩ Linux 中文支持 | ARM64、中文输入、国产 GPU、渲染档位、单/多进程  | [10-Linux 中文支持](https://github.com/starTechnology1994/uewebbrowser/wiki/10-Linux)                          |
 | ⑪ 疑难解答       | 常见问题、调试与排错                  | [11-疑难解答](https://github.com/starTechnology1994/uewebbrowser/wiki/11-FAQ)                                  |
 | ⑫ API 参考       | 蓝图 / JS 桥接 / C++ 接口速查         | [12-API 参考](https://github.com/starTechnology1994/uewebbrowser/wiki/12-API-Reference)                        |
 | ⑬ 授权说明       | 授权方案、流程与授权文件放置          | [13-授权说明](https://github.com/starTechnology1994/uewebbrowser/wiki/13-Licensing)                            |
