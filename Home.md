@@ -13,7 +13,7 @@
 
 ## 一句话定位
 
-WebNativeBrowser 是面向 Unreal Engine 5.1–5.8 的高性能企业级跨平台 Web UI 与 Chromium 浏览器解决方案，让 Web 技术栈与 UE 三维渲染在同一画面里无缝协作。借助 GPU 直通渲染、智能帧率调节与 JS ↔ UE 双向消息通道，你可以用最快的速度把 Vue/React 前端、AI 应用界面或实时数据大屏落地到三维场景中。
+WebNativeBrowser 是面向 Unreal Engine 5.1–5.9 的高性能企业级跨平台 Web UI 与 Chromium 浏览器解决方案，让 Web 技术栈与 UE 三维渲染在同一画面里无缝协作。借助 GPU 直通渲染、智能帧率调节与 JS ↔ UE 双向消息通道，你可以用最快的速度把 Vue/React 前端、AI 应用界面或实时数据大屏落地到三维场景中。
 
 ---
 
@@ -96,7 +96,7 @@ WebNativeBrowser 是面向 Unreal Engine 5.1–5.8 的高性能企业级跨平�
 
 | 项目          | 范围                                                                |
 | ------------- | ------------------------------------------------------------------- |
-| Unreal Engine | 5.1 – 5.8（每个版本独立包）                                        |
+| Unreal Engine | 5.1 – 5.9（每个版本独立包）                                        |
 | Windows       | Win64，Windows 10+                                                  |
 | Linux         | x86_64 / ARM64，**最低 GLIBC 2.17**（面向公开客户建议 2.31+） |
 | 浏览器内核    | Chromium 内核                                                       |
@@ -123,7 +123,7 @@ WebNativeBrowser 是面向 Unreal Engine 5.1–5.8 的高性能企业级跨平�
 
 ### 提交问题前请准备
 
-- WebNativeBrowser 版本（如 v1.0.0）
+- WebNativeBrowser 版本（如 v2.0.0）
 - Unreal Engine 版本（如 UE 5.4）
 - 操作系统与架构（如 Windows 11 x64 / Ubuntu 22.04 ARM64）
 - CPU、GPU 与驱动版本
@@ -141,7 +141,7 @@ WebNativeBrowser 是面向 Unreal Engine 5.1–5.8 的高性能企业级跨平�
 
 ## 版本与许可
 
-- 当前版本：**v1.0.0**
+- 当前版本：**v2.0.0**
 - 授权类型：个人版 / 商业版（详见 README 授权与定价章节）
 - 闭源发布：Fab 商店
 - 未经授权使用、复制、传播本插件源代码或二进制文件均属侵权；禁止逆向工程、反编译、反汇编

@@ -14,7 +14,7 @@
 | -------------------- | ---------------------------------- | ----------------------- |
 | Unreal Engine 小版本 | 每个 UE 小版本有独立包             | UE 5.3                  |
 | 目标平台             | Win64 / Linux x86_64 / Linux ARM64 | Win64                   |
-| 产品版本             | 插件版本号                         | WebNativeBrowser v1.0.0 |
+| 产品版本             | 插件版本号                         | WebNativeBrowser v2.0.0 |
 
 > ⚠️ 不要把为另一个 UE 小版本构建的二进制包直接复制到当前项目，会导致模块无法加载。
 
@@ -22,21 +22,22 @@
 
 请根据你的 Unreal Engine 版本选择对应插件包下载：
 
-- [UE 5.1 插件包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v1.0.0/WebNativeBrowser-UE5.1.zip)
-- [UE 5.2 插件包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v1.0.0/WebNativeBrowser-UE5.2.zip)
-- [UE 5.3 插件包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v1.0.0/WebNativeBrowser-UE5.3.zip)
-- [UE 5.4 插件包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v1.0.0/WebNativeBrowser-UE5.4.zip)
-- [UE 5.5 插件包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v1.0.0/WebNativeBrowser-UE5.5.zip)
-- [UE 5.6 插件包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v1.0.0/WebNativeBrowser-UE5.6.zip)
-- [UE 5.7 插件包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v1.0.0/WebNativeBrowser-UE5.7.zip)
-- [UE 5.8 插件包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v1.0.0/WebNativeBrowser-UE5.8.zip)
+- [UE 5.1 插件包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v2.0.0/WebNativeBrowser-UE5.1.zip)
+- [UE 5.2 插件包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v2.0.0/WebNativeBrowser-UE5.2.zip)
+- [UE 5.3 插件包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v2.0.0/WebNativeBrowser-UE5.3.zip)
+- [UE 5.4 插件包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v2.0.0/WebNativeBrowser-UE5.4.zip)
+- [UE 5.5 插件包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v2.0.0/WebNativeBrowser-UE5.5.zip)
+- [UE 5.6 插件包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v2.0.0/WebNativeBrowser-UE5.6.zip)
+- [UE 5.7 插件包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v2.0.0/WebNativeBrowser-UE5.7.zip)
+- [UE 5.8 插件包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v2.0.0/WebNativeBrowser-UE5.8.zip)
+- [UE 5.9 插件包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v2.0.0/WebNativeBrowser-UE5.9.zip)
 
 ### 演示案例包（可选）
 
 > 完整示例工程，包含演示关卡、示例页面与部署脚本，方便快速体验与二次开发。上传 Release 后，下载链接即可生效。
 
-- [Windows 演示案例包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v1.0.0/WebNativeBrowser-WindowsDemo.zip)
-- [Linux 演示案例包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v1.0.0/WebNativeBrowser-LinuxDemo.zip)
+- [Windows 演示案例包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v2.0.0/WebNativeBrowser-WindowsDemo.zip)
+- [Linux 演示案例包](https://github.com/starTechnology1994/uewebbrowser/releases/download/v2.0.0/WebNativeBrowser-LinuxDemo.zip)
 
 ### Fab 商城下载（闭源发行版）
 

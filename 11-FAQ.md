@@ -138,7 +138,7 @@ UE → JS 的公开消息体始终是**原始字符串**。只有业务明确知
 
 提供以下信息：
 
-- WebNativeBrowser 版本（如 v1.0.0）
+- WebNativeBrowser 版本（如 v2.0.0）
 - UE 版本、平台架构、系统
 - CPU / GPU / 驱动版本
 - Development 或 Shipping 构建
